@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2bb3c9"/>
+      <stop offset="1" stop-color="#145e8c"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#sea)"/>
+  <path d="M8 44 q6 -4 12 0 t12 0 t12 0 t12 0 V47 q-6 4 -12 0 t-12 0 t-12 0 t-12 0 z" fill="#ffffff" opacity="0.25"/>
+  <!-- line -->
+  <path d="M38 6 V22" stroke="#e8f6fa" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- hook -->
+  <path d="M38 22 V36 a8 8 0 0 1 -16 0 v-4" fill="none" stroke="#ffd24a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 32 l-3.5 4.5 h7 z" fill="#ffd24a"/>
+  <circle cx="38" cy="21" r="3" fill="none" stroke="#ffd24a" stroke-width="2.4"/>
+</svg>

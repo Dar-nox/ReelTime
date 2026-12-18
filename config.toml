@@ -1,0 +1,73 @@
+# ReelTime config.
+# Regions are fractions of the captured frame: [left, top, right, bottom], each 0.0–1.0,
+# so they keep working if the resolution changes.
+# Colors are [R, G, B]. A color of [] means "not calibrated yet" and that detector is off;
+# the macro then falls back to timing-based behavior for that stage.
+
+[general]
+preset = "zanshin_zen"      # which rod preset to fish with (pick it in the Presets tab)
+start_delay = 0.5        # seconds to click into Sober after starting
+loop_delay = 1.0         # pause after a catch before casting again
+log_level = "INFO"       # DEBUG shows every detector decision
+hotkey = true            # start/stop with a key from anywhere (KDE asks which key once)
+hotkey_key = "F8"        # suggested key for KDE's dialog (change it later with "Change…")
+mouse_button = "BTN_SIDE"        # mouse button that starts/stops too, e.g. "BTN_SIDE" (set with "Assign…")
+
+[cast]
+# The power bar sits next to your avatar: its white part goes up to the top,
+# back down to the bottom, and repeats until you let go. Letting go near the top
+# gives a PERFECT (green flash); near the bottom is a bad cast (red/pink flash).
+# It moves with the avatar and changes size with zoom, so it's found by its shape
+# (black outline + white fill) anywhere in search_region.
+# PERFECT only adds cast distance (luck is a separate stat), so by default we just
+# hold for hold_seconds. Turn detect_bar on for rods whose passive needs PERFECT casts.
+detect_bar = false
+search_region = [0.40, 0.10, 0.80, 0.90]
+release_at = 0.93        # let go on the way up once the white part reaches this
+max_hold = 6.0           # let go anyway after this long
+hold_seconds = 0.5      # fixed hold (also the fallback if the bar can't be found)
+settle_seconds = 0.3     # wait after releasing before looking for a bite
+
+[bite]
+timeout = 60.0           # no shake and no reel bar after this long -> recast
+
+[shake]
+# Shakes only happen below 100% lure speed. After a bite the macro checks
+# whether SHAKE buttons or the reel bar show up, and skips shaking if it's the reel.
+# Shaking uses Roblox UI navigation: the macro presses the confirm key until the
+# reel bar shows up (clicking the buttons was dropped: they're see-through and
+# text can cover them, so finding them is far less reliable than ENTER).
+# SHAKE buttons are found (only to spot the bite) by their bright light-blue ring
+# (calibrated 2026-12-15: 40/40 screenshots right).
+detect = true
+# Turn Roblox's UI Navigation on yourself once (\ key); it stays on, so the macro
+# only presses the confirm key. Set a key here only if you want it toggled
+# on before and off after every shake phase.
+nav_toggle_key = ""
+confirm_key = "ENTER"
+press_interval = 0.25          # seconds between ENTER presses while shaking (SHAKEs don't come faster)
+timeout = 25.0                 # longest shake phase before giving up and recasting
+region = [0.0, 0.05, 1.0, 0.95]
+
+[zanshin]
+# Black Fairy with the Zanshin Zen skin (only used by that preset).
+special_key = "F"        # your special action key (Soul Judgement)
+soul_judgement = true    # stop the Soul Judgement bar on the gem
+sj_lead = 0.1           # press this long before the bar reaches the gem (re-learned each time)
+
+[reel]
+# The reel bar: a dark track with your white bar (brown→red while the fish is
+# outside it) and the fish as a thin slate-blue line. Found by that layout
+# (calibrated 2026-12-15: 40/40 screenshots right, including with the hotbar showing).
+# "auto":   the macro plays it: hold to push your bar right, let go to drift left.
+# "manual": you play it; the macro just waits for the reel bar to go away.
+mode = "auto"
+detect = true
+accel = 600.0             # how hard the bar speeds up/slows down, px/s² (measured live)
+delay = 0.12            # click -> visible on screen, seconds (measured live)
+brake_margin = 0.9      # brake as if the bar were this much weaker (lower = stops earlier, sways less, slower)
+fish_lead = 1.0         # how much to follow the fish's own speed (live fish move smoothly: 1.0 predicts best)
+learn = false           # re-measure accel/delay while reeling (off: fixed values are steadier)
+region = [0.20, 0.75, 0.80, 0.98]   # bottom middle, where the reel bar slides in
+timeout = 90.0                      # longest a reel can take
+manual_wait = 20.0                  # used instead of detection when detect = false

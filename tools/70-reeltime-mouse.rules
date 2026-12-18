@@ -1,0 +1,13 @@
+# ReelTime: let the logged-in user READ mouse devices (clicks and movement), so
+# ReelTime can use a mouse button (e.g. a side button) as its start/stop key
+# while Roblox has focus. Keyboards are left out on purpose: anything that also
+# counts as a keyboard is excluded, so typed keys stay private.
+#
+# Install:  sudo install -m 644 tools/70-reeltime-mouse.rules /etc/udev/rules.d/
+#           sudo udevadm control --reload
+#           sudo udevadm trigger --subsystem-match=input --action=change
+# Undo:     sudo rm /etc/udev/rules.d/70-reeltime-mouse.rules  (then the same two udevadm lines)
+#
+# "uaccess" gives access only to the user sitting at this computer (the active
+# login session), not to other users. It must run before 73-seat-late.rules.
+SUBSYSTEM=="input", KERNEL=="event*", ENV{ID_INPUT_MOUSE}=="1", ENV{ID_INPUT_KEYBOARD}!="1", TAG+="uaccess"
